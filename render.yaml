@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: invento-api
+    runtime: node
+    rootDir: Invento/Product-Inventory-Management-System
+    buildCommand: npm install && cd backend && npm install && cd ../frontend && npm install && npm run build
+    startCommand: cd backend && node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
